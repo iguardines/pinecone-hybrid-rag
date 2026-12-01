@@ -1,0 +1,3 @@
+# Fechas y zonas horarias con datetime
+
+datetime representa fechas y horas. Un datetime naive no contiene información suficiente de zona horaria; uno aware incluye tzinfo. Para registrar instantes de forma consistente se puede usar datetime.now(timezone.utc). zoneinfo.ZoneInfo permite convertir a zonas IANA como America/Argentina/Buenos_Aires y considerar reglas de horario estacional. astimezone convierte un instante a otra zona; replace(tzinfo=...) asigna una zona sin efectuar esa conversión. timedelta representa duraciones y permite sumar días o segundos. isoformat genera una representación de intercambio legible. Es importante no mezclar objetos naive y aware al comparar instantes.

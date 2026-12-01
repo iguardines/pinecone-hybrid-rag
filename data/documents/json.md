@@ -1,0 +1,3 @@
+# Serialización JSON con json
+
+json.loads convierte una cadena JSON en estructuras de Python; json.load lee desde un archivo. json.dumps serializa a texto y json.dump escribe a un stream. Los objetos JSON se convierten en dict, los arrays en list y null en None. ensure_ascii=False permite conservar caracteres acentuados y debe combinarse con archivos UTF-8. indent=2 facilita revisar el contenido. Un JSON inválido provoca JSONDecodeError; capturar esa excepción permite informar la ubicación del error. JSON no conserva automáticamente tipos como datetime, Decimal o Path: se necesita una conversión explícita. Nunca utilizar eval para interpretar JSON. Un esquema de validación adicional es necesario para verificar claves obligatorias y tipos esperados después del parseo.

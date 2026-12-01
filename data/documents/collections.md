@@ -1,0 +1,3 @@
+# Conteos y colas con collections
+
+collections.Counter cuenta apariciones de elementos hashables y most_common devuelve los más frecuentes. defaultdict utiliza una fábrica para crear valores de claves ausentes, lo cual simplifica agrupar registros. deque permite insertar o retirar elementos en ambos extremos de forma eficiente. Una deque con maxlen mantiene una ventana de tamaño limitado y descarta elementos del extremo opuesto al llenarse. namedtuple define registros livianos accesibles por nombre. Estas estructuras complementan dict y list; elegir una depende de las operaciones más frecuentes. Para una cola con múltiples productores y consumidores en hilos es preferible queue.Queue, que aporta coordinación y bloqueo.

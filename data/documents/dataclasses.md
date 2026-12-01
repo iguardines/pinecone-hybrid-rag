@@ -1,0 +1,3 @@
+# Modelos de datos con dataclasses
+
+El decorador dataclass genera métodos habituales como __init__, __repr__ y comparación por campos. Las anotaciones describen los atributos, pero no validan sus tipos en ejecución. field(default_factory=list) crea una lista independiente para cada instancia y evita compartir un contenedor mutable. frozen=True impide la asignación normal de campos, aunque no vuelve inmutables los objetos anidados. asdict transforma una instancia en un diccionario de forma recursiva. __post_init__ puede realizar comprobaciones luego de inicializar los campos. Para configuración sencilla una dataclass evita escribir código repetitivo, mientras que una validación compleja puede requerir otra herramienta.

@@ -1,0 +1,42 @@
+[
+  {
+    "pregunta": "¿Qué ocurre con las otras tareas si falla una coroutine en asyncio.TaskGroup?",
+    "documento_id_esperado": "asyncio.md",
+    "documentos_relevantes": [
+      "asyncio.md"
+    ],
+    "respuesta_esperada": "asyncio permite coordinar operaciones de entrada y salida sin bloquear el hilo principal. Una coroutine se define con async def y cede control mediante await. Desde Python 3.11, asyncio.TaskGroup agrupa tareas dentro de async with. create_task agenda una coroutine y al salir del contexto se espera a todas. Si una tarea falla con una excepción distinta de CancelledError, se cancelan las restantes y se agrupan los errores en ExceptionGroup. Para tareas independientes puede usarse asyncio.gather. No hay que ejecutar time.sleep dentro del bucle: usar await asyncio.sleep. El trabajo intensivo de CPU no se vuelve paralelo solamente por usar async. Para imponer un plazo se puede usar asyncio.timeout. Conviene liberar conexiones en bloques finally y no ocultar la cancelación."
+  },
+  {
+    "pregunta": "¿Cómo recorrer archivos recursivamente con pathlib y leerlos en UTF-8?",
+    "documento_id_esperado": "pathlib.md",
+    "documentos_relevantes": [
+      "pathlib.md"
+    ],
+    "respuesta_esperada": "pathlib representa rutas como objetos Path. El operador / combina directorios y archivos sin concatenar separadores manualmente. Path.read_text y Path.write_text aceptan encoding; especificar utf-8 evita depender de la configuración local. mkdir con parents=True y exist_ok=True crea directorios intermedios. glob y rglob permiten recorrer archivos por patrón; rglob es recursivo. exists comprueba existencia, is_file distingue archivos e is_dir directorios. resolve normaliza una ruta absoluta, pero los permisos del sistema siguen aplicándose. relative_to permite representar rutas respecto a un directorio raíz. Para archivos grandes es mejor abrir un stream que cargar todo con read_text. Una ruta recibida del usuario debe validarse antes de usarla para escribir fuera del directorio permitido."
+  },
+  {
+    "pregunta": "¿Cómo conservar acentos al serializar JSON y detectar JSON inválido?",
+    "documento_id_esperado": "json.md",
+    "documentos_relevantes": [
+      "json.md"
+    ],
+    "respuesta_esperada": "json.loads convierte una cadena JSON en estructuras de Python; json.load lee desde un archivo. json.dumps serializa a texto y json.dump escribe a un stream. Los objetos JSON se convierten en dict, los arrays en list y null en None. ensure_ascii=False permite conservar caracteres acentuados y debe combinarse con archivos UTF-8. indent=2 facilita revisar el contenido. Un JSON inválido provoca JSONDecodeError; capturar esa excepción permite informar la ubicación del error. JSON no conserva automáticamente tipos como datetime, Decimal o Path: se necesita una conversión explícita. Nunca utilizar eval para interpretar JSON. Un esquema de validación adicional es necesario para verificar claves obligatorias y tipos esperados después del parseo."
+  },
+  {
+    "pregunta": "¿Cómo registrar una excepción con su traceback usando logging?",
+    "documento_id_esperado": "logging.md",
+    "documentos_relevantes": [
+      "logging.md"
+    ],
+    "respuesta_esperada": "logging permite emitir eventos con severidades DEBUG, INFO, WARNING, ERROR y CRITICAL. Cada módulo puede obtener su logger con logging.getLogger(__name__). La configuración básica se realiza una vez en el punto de entrada mediante basicConfig. Los handlers envían registros a consola o archivos y los formatters determinan el formato. logger.exception se utiliza dentro de un bloque except para incluir el traceback. Es preferible pasar argumentos separados al mensaje usando marcadores %s, evitando construir cadenas costosas cuando el nivel está desactivado. No deben registrarse claves de API ni datos sensibles. RotatingFileHandler limita el tamaño de los archivos mediante rotación. Una aplicación puede incorporar identificadores de solicitud para correlacionar eventos de una misma operación."
+  },
+  {
+    "pregunta": "¿Cómo evitar inyección SQL con parámetros en sqlite3?",
+    "documento_id_esperado": "sqlite3.md",
+    "documentos_relevantes": [
+      "sqlite3.md"
+    ],
+    "respuesta_esperada": "sqlite3 conecta Python con una base SQLite almacenada en un archivo o en memoria. connect crea una conexión y execute permite ejecutar SQL. Para incorporar valores externos se usan placeholders de interrogación y una tupla de parámetros, por ejemplo execute('SELECT * FROM users WHERE id = ?', (user_id,)). Esto evita interpolar valores directamente en SQL y reduce el riesgo de inyección. Los placeholders representan valores y no nombres de tablas. commit confirma una transacción y rollback revierte cambios pendientes. El contexto de la conexión gestiona confirmación o rollback, pero no cierra automáticamente la conexión: hay que cerrarla explícitamente. executemany ejecuta una sentencia con múltiples conjuntos de parámetros. Los índices ayudan a búsquedas frecuentes, aunque agregan costo a las escrituras."
+  }
+]

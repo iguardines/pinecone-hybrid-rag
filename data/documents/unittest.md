@@ -1,0 +1,3 @@
+# Pruebas aisladas con unittest.mock
+
+unittest organiza pruebas en subclases de TestCase. Métodos cuyo nombre empieza con test se descubren automáticamente. assertEqual compara resultados y assertRaises verifica errores esperados. unittest.mock permite reemplazar dependencias externas durante una prueba. patch debe aplicarse al nombre usado en el módulo bajo prueba, no necesariamente al lugar donde se definió originalmente. Mock registra llamadas y permite configurar return_value o side_effect. Las pruebas de lógica pueden ejecutarse sin red; una prueba de integración separada debe verificar el contrato real con el servicio externo. Un mock que devuelve siempre el resultado esperado no demuestra que una API remota funcione.
